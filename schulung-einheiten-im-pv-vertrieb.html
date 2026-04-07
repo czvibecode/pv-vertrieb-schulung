@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PV-Grundlagen für Solardachberater</title>
+<style>
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.7;color:#1a1a2e;background:#f8f9fa}
+img{max-width:100%;display:block}
+a{color:#2563eb;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);border-bottom:2px solid #e5e7eb;padding:0}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nav-inner::-webkit-scrollbar{height:3px}
+.nav-inner::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:2px}
+.nav a{display:block;padding:14px 18px;font-size:.85rem;font-weight:600;white-space:nowrap;color:#475569;border-bottom:3px solid transparent;transition:all .2s}
+.nav a:hover,.nav a.active{color:#059669;border-bottom-color:#059669;text-decoration:none;background:rgba(5,150,105,.04)}
+.nav-logo{padding:14px 18px;font-weight:800;font-size:1rem;color:#059669;white-space:nowrap}
+
+/* ═══════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════ */
+.container{max-width:900px;margin:0 auto;padding:0 20px 80px}
+section{padding:60px 0 40px;border-bottom:1px solid #e5e7eb}
+section:last-child{border-bottom:none}
+
+/* ═══════════════════════════════════════════
+   TYPOGRAPHY
+   ═══════════════════════════════════════════ */
+h1{font-size:2.2rem;font-weight:800;color:#0f172a;margin-bottom:8px;line-height:1.2}
+.subtitle{font-size:1.1rem;color:#64748b;margin-bottom:40px}
+h2{font-size:1.6rem;font-weight:700;color:#0f172a;margin-bottom:6px}
+.section-num{display:inline-block;background:#059669;color:#fff;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:10px}
+h3{font-size:1.15rem;font-weight:700;color:#334155;margin:28px 0 10px}
+p{margin-bottom:14px;color:#334155}
+.lead{font-size:1.05rem;color:#475569;margin-bottom:20px}
+
+/* ═══════════════════════════════════════════
+   CARDS & BOXES
+   ═══════════════════════════════════════════ */
+.card{background:#fff;border-radius:12px;padding:28px;margin:20px 0;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card-green{border-left:4px solid #059669}
+.card-blue{border-left:4px solid #2563eb}
+.card-orange{border-left:4px solid #d97706}
+.card-red{border-left:4px solid #dc2626}
+
+.merksatz{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:1px solid #6ee7b7;border-radius:12px;padding:20px 24px;margin:20px 0;font-weight:600;color:#065f46;font-size:1.05rem}
+.merksatz::before{content:'💡 ';font-size:1.1rem}
+
+.analogie{background:linear-gradient(135deg,#eff6ff,#dbeafe);border:1px solid #93c5fd;border-radius:12px;padding:20px 24px;margin:20px 0;color:#1e40af}
+.analogie::before{content:'🎯 Bild im Kopf: ';font-weight:700}
+
+.beispiel{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:18px 22px;margin:12px 0}
+.beispiel-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#059669;margin-bottom:6px}
+.beispiel .rechnung{background:#f1f5f9;border-radius:6px;padding:10px 14px;margin:8px 0;font-family:'Courier New',monospace;font-size:.95rem;color:#0f172a}
+
+.vertrieb{background:linear-gradient(135deg,#fefce8,#fef9c3);border:1px solid #fde047;border-radius:12px;padding:20px 24px;margin:24px 0;color:#713f12}
+.vertrieb::before{content:'🤝 Vertriebsrelevanz: ';font-weight:700}
+
+/* ═══════════════════════════════════════════
+   INTERACTIVE CALCULATORS
+   ═══════════════════════════════════════════ */
+.calc{background:#fff;border-radius:16px;padding:32px;margin:28px 0;box-shadow:0 4px 16px rgba(0,0,0,.08);border:2px solid #e5e7eb}
+.calc-title{font-size:1.15rem;font-weight:700;color:#059669;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.calc-title::before{content:'⚡'}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}
+.calc-field label{display:block;font-size:.82rem;font-weight:600;color:#475569;margin-bottom:4px}
+.calc-field input,.calc-field select{width:100%;padding:10px 14px;border:2px solid #e2e8f0;border-radius:8px;font-size:1rem;transition:border-color .2s;background:#fff}
+.calc-field input:focus,.calc-field select:focus{outline:none;border-color:#059669;box-shadow:0 0 0 3px rgba(5,150,105,.15)}
+.calc-field .unit{font-size:.8rem;color:#64748b;margin-top:2px}
+
+.calc-result{background:linear-gradient(135deg,#ecfdf5,#f0fdf4);border:2px solid #86efac;border-radius:12px;padding:20px 24px;text-align:center}
+.calc-result .big{font-size:2rem;font-weight:800;color:#059669}
+.calc-result .label{font-size:.85rem;color:#065f46;margin-top:4px}
+.calc-result .detail{font-size:.9rem;color:#475569;margin-top:8px}
+
+.calc-warning{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:.9rem;color:#92400e}
+.calc-warning::before{content:'⚠️ '}
+
+.calc-ok{background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:.9rem;color:#166534}
+.calc-ok::before{content:'✅ '}
+
+.preset-btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.preset-btn{padding:8px 14px;border:2px solid #e2e8f0;border-radius:8px;background:#fff;cursor:pointer;font-size:.82rem;font-weight:600;color:#475569;transition:all .2s}
+.preset-btn:hover{border-color:#059669;color:#059669;background:#ecfdf5}
+
+/* Slider styling */
+input[type=range]{-webkit-appearance:none;width:100%;height:8px;border-radius:4px;background:#e2e8f0;outline:none;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#059669;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#059669;cursor:pointer;border:none}
+.slider-value{display:inline-block;background:#059669;color:#fff;padding:2px 10px;border-radius:4px;font-size:.85rem;font-weight:700;min-width:60px;text-align:center}
+
+/* ═══════════════════════════════════════════
+   ENERGY FLOW – Intelligent Visual
+   ═══════════════════════════════════════════ */
+.flow-visual{margin:20px 0}
+
+/* Animated flow dashes */
+@keyframes flowDash{to{stroke-dashoffset:-24}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.flow-line-active{stroke-dasharray:8 4;animation:flowDash .6s linear infinite}
+.flow-line-reverse{stroke-dasharray:8 4;animation:flowDash .6s linear infinite reverse}
+
+/* SVG container */
+.flow-svg-wrap{position:relative;width:100%;max-width:720px;margin:0 auto}
+.flow-svg-wrap svg{width:100%;height:auto;display:block}
+.flow-svg-wrap text{font-family:'Segoe UI',system-ui,sans-serif}
+
+/* Narrative explanation */
+.flow-narrative{background:linear-gradient(135deg,#f8fafc,#f1f5f9);border:2px solid #e2e8f0;border-radius:12px;padding:20px 24px;margin-top:18px;font-size:.92rem;line-height:1.7;color:#334155}
+.flow-narrative .fn-step{margin:6px 0;padding:6px 12px;border-radius:8px;border-left:4px solid #e2e8f0}
+.flow-narrative .fn-step.fn-pv{border-color:#eab308;background:rgba(250,204,21,.08)}
+.flow-narrative .fn-step.fn-haus{border-color:#ef4444;background:rgba(239,68,68,.06)}
+.flow-narrative .fn-step.fn-sp{border-color:#3b82f6;background:rgba(59,130,246,.06)}
+.flow-narrative .fn-step.fn-netz{border-color:#ea580c;background:rgba(234,88,12,.06)}
+.flow-narrative .fn-step.fn-warn{border-color:#d97706;background:rgba(217,119,6,.08)}
+.flow-narrative .fn-step.fn-ok{border-color:#16a34a;background:rgba(22,163,74,.06)}
+.fn-strong{font-weight:700}
+
+/* Bilanz-Karten */
+.flow-bilanz{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.flow-bilanz-card{border-radius:10px;padding:12px 14px;text-align:center}
+.flow-bilanz-card .bilanz-val{font-size:1.5rem;font-weight:800;display:block}
+.flow-bilanz-card .bilanz-label{font-size:.72rem;font-weight:600;margin-top:2px}
+.bilanz-eigen{background:#dcfce7;color:#166534}
+.bilanz-netz{background:#fee2e2;color:#991b1b}
+.bilanz-einsp{background:#dbeafe;color:#1e3a8a}
+.bilanz-verlust{background:#fef3c7;color:#92400e}
+.bilanz-sp{background:#ede9fe;color:#5b21b6}
+
+/* Quiz difficulty badges */
+.quiz-diff{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-left:8px}
+.diff-leicht{background:#dcfce7;color:#166534}
+.diff-mittel{background:#fef3c7;color:#92400e}
+.diff-schwer{background:#fee2e2;color:#991b1b}
+.diff-experte{background:#ede9fe;color:#5b21b6}
+.quiz-progress{background:#f1f5f9;border-radius:8px;padding:14px 20px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.quiz-progress .qp-bar{flex:1;height:8px;background:#e2e8f0;border-radius:4px;overflow:hidden;min-width:120px}
+.quiz-progress .qp-fill{height:100%;background:#059669;border-radius:4px;transition:width .3s}
+
+/* ═══════════════════════════════════════════
+   FEHLER-SECTION
+   ═══════════════════════════════════════════ */
+.fehler-card{background:#fff;border:2px solid #fecaca;border-radius:12px;margin:12px 0;overflow:hidden;transition:border-color .2s}
+.fehler-card:hover{border-color:#f87171}
+.fehler-header{padding:16px 20px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#991b1b}
+.fehler-header::after{content:'▼';font-size:.8rem;transition:transform .3s}
+.fehler-card.open .fehler-header::after{transform:rotate(180deg)}
+.fehler-body{padding:0 20px 16px;display:none;color:#475569}
+.fehler-card.open .fehler-body{display:block}
+
+/* ═══════════════════════════════════════════
+   QUIZ
+   ═══════════════════════════════════════════ */
+.quiz-question{background:#fff;border-radius:12px;padding:24px;margin:16px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);border:2px solid #e5e7eb}
+.quiz-question.correct{border-color:#86efac;background:#f0fdf4}
+.quiz-question.wrong{border-color:#fca5a5;background:#fef2f2}
+.quiz-q{font-weight:700;margin-bottom:14px;color:#0f172a}
+.quiz-options{display:grid;gap:8px}
+.quiz-opt{padding:12px 16px;border:2px solid #e2e8f0;border-radius:8px;cursor:pointer;transition:all .15s;font-size:.95rem}
+.quiz-opt:hover{border-color:#059669;background:#ecfdf5}
+.quiz-opt.selected{border-color:#2563eb;background:#eff6ff;font-weight:600}
+.quiz-opt.is-correct{border-color:#16a34a;background:#dcfce7}
+.quiz-opt.is-wrong{border-color:#dc2626;background:#fee2e2}
+.quiz-feedback{margin-top:12px;padding:12px 16px;border-radius:8px;font-size:.9rem;display:none}
+
+.quiz-score{background:linear-gradient(135deg,#ecfdf5,#d1fae5);border:2px solid #059669;border-radius:16px;padding:32px;text-align:center;margin:24px 0}
+.quiz-score .big{font-size:3rem;font-weight:800;color:#059669}
+.quiz-score .label{font-size:1.1rem;color:#065f46;margin-top:8px}
+
+.btn{display:inline-block;padding:12px 28px;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s}
+.btn-primary{background:#059669;color:#fff}
+.btn-primary:hover{background:#047857}
+.btn-outline{background:transparent;border:2px solid #059669;color:#059669}
+.btn-outline:hover{background:#ecfdf5}
+
+/* ═══════════════════════════════════════════
+   MERKSATZ SUMMARY
+   ═══════════════════════════════════════════ */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:20px 0}
+.summary-card{background:#fff;border-radius:12px;padding:20px;border-left:4px solid #059669;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.summary-card .num{display:inline-block;background:#059669;color:#fff;width:28px;height:28px;border-radius:50%;text-align:center;line-height:28px;font-size:.85rem;font-weight:800;margin-bottom:8px}
+.summary-card h4{font-size:1rem;color:#0f172a;margin-bottom:6px}
+.summary-card p{font-size:.88rem;color:#475569;margin:0}
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(135deg,#ecfdf5 0%,#dbeafe 50%,#fef9c3 100%)}
+.hero h1{font-size:2.4rem;margin-bottom:12px}
+.hero .subtitle{font-size:1.15rem;max-width:600px;margin:0 auto 24px}
+.hero-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hero-badge{background:rgba(255,255,255,.85);padding:8px 16px;border-radius:20px;font-size:.85rem;font-weight:600;color:#334155}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media(max-width:768px){
+  .calc-grid{grid-template-columns:1fr}
+  .nav a{padding:10px 12px;font-size:.78rem}
+  h1{font-size:1.6rem}
+  h2{font-size:1.3rem}
+  .hero h1{font-size:1.8rem}
+  .calc{padding:20px}
+  .summary-grid{grid-template-columns:1fr}
+  .flow-bilanz{grid-template-columns:1fr 1fr}
+}
+
+/* ═══════════════════════════════════════════
+   PROGRESS BAR (section)
+   ═══════════════════════════════════════════ */
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:#059669;z-index:200;transition:width .3s}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- ═══════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="nav-logo">☀️ PV-Schulung</span>
+    <a href="#kw-kwh">kW vs kWh</a>
+    <a href="#kwp">kWp</a>
+    <a href="#wechselrichter">Wechselrichter</a>
+    <a href="#speicher">Speicher</a>
+    <a href="#c-rate">C-Rate</a>
+    <a href="#energiefluss">Energiefluss</a>
+    <a href="#zusammenfassung">Merksätze</a>
+    <a href="#fehler">Fehler</a>
+    <a href="#quiz">Quiz</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════ -->
+<header class="hero">
+  <h1>Grundwissen für Solardachberater</h1>
+  <p class="subtitle">kW, kWh, kWp, Wechselrichter, Speicher und C-Rate – endlich sauber verstehen.</p>
+  <div class="hero-badges">
+    <span class="hero-badge">6 Kapitel</span>
+    <span class="hero-badge">6 interaktive Rechner</span>
+    <span class="hero-badge">Selbsttest am Ende</span>
+    <span class="hero-badge">Keine Vorkenntnisse nötig</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════
+     KAPITEL 1: kW vs kWh
+     ═══════════════════════════════════════════════════ -->
+<section id="kw-kwh">
+  <span class="section-num">Kapitel 1</span>
+  <h2>Die wichtigste Unterscheidung: kW und kWh</h2>
+  <p class="lead">Bevor wir über PV, Speicher und Wallboxen sprechen, müssen wir zwei Dinge ganz sauber trennen.</p>
+
+  <div class="card card-green">
+    <h3>kW = Leistung</h3>
+    <p><strong>Kilowatt (kW)</strong> beschreibt, wie viel <em>gerade in diesem Moment</em> passiert. Es ist die aktuelle Kraft – wie stark ein Gerät gerade arbeitet.</p>
+    <h3>kWh = Energie</h3>
+    <p><strong>Kilowattstunde (kWh)</strong> beschreibt, wie viel <em>insgesamt über eine gewisse Zeit</em> zusammengekommen ist. Es ist die Menge, die aufsummierte Gesamtleistung.</p>
+  </div>
+
+  <div class="merksatz">kW ist Geschwindigkeit. kWh ist Menge.</div>
+
+  <div class="analogie">Wenn Wasser aus einem Schlauch kommt, dann ist <strong>kW</strong> die Stärke des Wasserstrahls. <strong>kWh</strong> ist die Menge Wasser, die nach einer gewissen Zeit im Eimer gelandet ist.</div>
+
+  <h3>Alltagsbeispiele</h3>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Beispiel: Wasserkocher</div>
+    <p>Ein Wasserkocher hat ungefähr <strong>2 kW</strong> Leistung. Wenn er 30 Minuten läuft:</p>
+    <div class="rechnung">2 kW × 0,5 h = 1 kWh</div>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Beispiel: Föhn</div>
+    <p>Ein Föhn hat <strong>2 kW</strong>. Wenn du ihn 15 Minuten benutzt:</p>
+    <div class="rechnung">2 kW × 0,25 h = 0,5 kWh</div>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Beispiel: Elektroauto</div>
+    <p>Ein Elektroauto hat z.B. einen Akku mit <strong>80 kWh</strong>. Das ist nicht die Leistung – das ist die Energiemenge, die gespeichert werden kann. Bei 20 kWh Verbrauch pro 100 km:</p>
+    <div class="rechnung">80 kWh ÷ 20 kWh × 100 km = 400 km Reichweite</div>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Beispiel: Hausverbrauch</div>
+    <p>Ein Haus verbraucht gerade <strong>3 kW</strong>. Wenn dieser Verbrauch 4 Stunden konstant bleibt:</p>
+    <div class="rechnung">3 kW × 4 h = 12 kWh</div>
+  </div>
+
+  <!-- RECHNER 1: kW ↔ kWh -->
+  <div class="calc" id="calc-kwh">
+    <div class="calc-title">Rechner: kW ↔ kWh umrechnen</div>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label for="c1_kw">Leistung</label>
+        <input type="number" id="c1_kw" value="2" min="0.01" max="1000" step="0.1">
+        <div class="unit">in kW</div>
+      </div>
+      <div class="calc-field">
+        <label for="c1_zeit">Laufzeit</label>
+        <input type="number" id="c1_zeit" value="1" min="0.01" max="8760" step="0.25">
+        <div class="unit">in Stunden</div>
+      </div>
+    </div>
+    <div class="preset-btns">
+      <button class="preset-btn" onclick="setCalc1(2,0.5)">Wasserkocher 30 Min</button>
+      <button class="preset-btn" onclick="setCalc1(2,0.25)">Föhn 15 Min</button>
+      <button class="preset-btn" onclick="setCalc1(3,2)">Backofen 2 Std</button>
+      <button class="preset-btn" onclick="setCalc1(0.01,10)">LED-Lampe 10 Std</button>
+      <button class="preset-btn" onclick="setCalc1(2.5,8)">Wärmepumpe 8 Std</button>
+      <button class="preset-btn" onclick="setCalc1(11,8)">E-Auto laden 8 Std</button>
+    </div>
+    <div class="calc-result" id="c1_result">
+      <div class="big" id="c1_kwh">2,00 kWh</div>
+      <div class="label">Energieverbrauch</div>
+      <div class="detail" id="c1_detail">2 kW × 1 h = 2 kWh</div>
+      <div class="detail" id="c1_kosten" style="margin-top:4px;color:#64748b">Stromkosten ca. 0,60 € (bei 0,30 €/kWh)</div>
+    </div>
+  </div>
+
+  <div class="merksatz">kW ist immer der Moment. kWh ist immer die aufsummierte Menge über Zeit.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     KAPITEL 2: kWp
+     ═══════════════════════════════════════════════════ -->
+<section id="kwp">
+  <span class="section-num">Kapitel 2</span>
+  <h2>Was ist kWp?</h2>
+  <p class="lead">kWp bedeutet <strong>Kilowatt Peak</strong>. Aber „Peak" heißt hier nicht „Spitzenleistung" im Alltag, sondern die <strong>Leistung unter genormten Testbedingungen</strong> – den sogenannten <strong>STC</strong> (Standard Test Conditions). Diese Bedingungen sind:</p>
+
+  <div class="card card-green">
+    <p><strong>STC – Standard Test Conditions:</strong></p>
+    <p><strong>1. Einstrahlung: 1.000 W/m²</strong> – Das entspricht ungefähr der prallen Mittagssonne im Sommer, wenn das Licht senkrecht auf das Modul trifft.</p>
+    <p><strong>2. Zelltemperatur: 25 °C</strong> – Im Labor wird das Modul auf genau 25 °C gehalten. In der Praxis werden Module auf dem Dach im Sommer oft 50–70 °C heiß. Wärmere Zellen liefern weniger Leistung (ca. 0,3–0,4 % Verlust pro Grad über 25 °C).</p>
+    <p><strong>3. Lichtspektrum: AM 1.5</strong> – Das ist das Sonnenlichtspektrum bei einem Sonnenstand von ca. 48° über dem Horizont (typisch für Mitteleuropa).</p>
+    <p style="margin-bottom:0"><strong>Kurz:</strong> STC sind standardisierte Laborbedingungen, damit man Module fair vergleichen kann. Im echten Leben auf dem Dach kommen diese Bedingungen selten exakt so zusammen.</p>
+  </div>
+
+  <div class="merksatz">kWp ist nicht die Höchstleistung im Alltag. kWp ist die Leistung unter genormten Laborbedingungen (STC), damit alle Module fair vergleichbar sind.</div>
+
+  <div class="analogie">Die kWp-Angabe ist wie der Normverbrauch eines Autos (WLTP). Im Labor verbraucht das Auto 5 Liter – in der Praxis auf der Autobahn vielleicht 7 Liter. kWp ist der Normwert, nicht der Alltagswert.</div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Warum liefert die Anlage im Sommer weniger als kWp?</div>
+    <p>Im Hochsommer scheint die Sonne zwar stark (oft über 1.000 W/m²), aber die Module werden auf dem Dach sehr heiß – oft 60 °C statt der 25 °C im Labor. Allein dadurch verliert ein 10 kWp Modul ca. <strong>10–15 % seiner Leistung</strong>. Dazu kommen Verschattung, Verschmutzung und der Einstrahlwinkel.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">10 kWp bei Wolken</div>
+    <p>Eine 10 kWp Anlage liefert bei Wolken vielleicht nur <strong>4 kW</strong>. Abends hat sie immer noch 10 kWp installiert, liefert aber <strong>0 kW</strong>.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Süd vs. Ost-West</div>
+    <p>Eine <strong>10 kWp Südanlage</strong> bringt meist mehr Leistung zur Mittagszeit. Eine <strong>10 kWp Ost-West-Anlage</strong> verteilt die Leistung breiter über den Tag. Beide haben gleich viel kWp, aber nicht zur gleichen Zeit gleich viel kW.</p>
+  </div>
+
+  <!-- RECHNER 2: kWp-Tagesverlauf -->
+  <div class="calc" id="calc-kwp">
+    <div class="calc-title">Simulator: kWp-Leistung im Tagesverlauf</div>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label for="c2_kwp">Anlagengröße</label>
+        <input type="number" id="c2_kwp" value="10" min="1" max="100" step="0.5">
+        <div class="unit">in kWp</div>
+      </div>
+      <div class="calc-field">
+        <label for="c2_wetter">Wetter</label>
+        <select id="c2_wetter">
+          <option value="1.0">☀️ Sonnig</option>
+          <option value="0.6">⛅ Teilweise bewölkt</option>
+          <option value="0.3" selected>☁️ Bewölkt</option>
+          <option value="0.08">🌧️ Regen</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-field" style="margin-bottom:16px">
+      <label for="c2_zeit">Uhrzeit: <span class="slider-value" id="c2_zeit_label">12:00</span></label>
+      <input type="range" id="c2_zeit" min="5" max="21" step="0.25" value="12">
+    </div>
+    <div class="calc-result" id="c2_result">
+      <div class="big" id="c2_kw">3,00 kW</div>
+      <div class="label" id="c2_prozent">30 % der Nennleistung</div>
+      <div class="detail" id="c2_detail">Um 12:00 bei bewölktem Wetter liefert die 10 kWp Anlage ca. 3,0 kW</div>
+    </div>
+    <div id="c2_tagesverlauf" style="margin-top:16px">
+      <p style="font-size:.85rem;font-weight:600;color:#475569;margin-bottom:8px">Tagesverlauf (geschätzt):</p>
+      <div id="c2_chart" style="display:flex;align-items:flex-end;height:120px;gap:2px;background:#f8fafc;border-radius:8px;padding:8px"></div>
+      <div style="display:flex;justify-content:space-between;font-size:.7rem;color:#94a3b8;margin-top:4px">
+        <span>05:00</span><span>08:00</span><span>11:00</span><span>14:00</span><span>17:00</span><span>20:00</span>
+      </div>
+      <p style="font-size:.9rem;color:#065f46;font-weight:600;margin-top:8px" id="c2_tagesertrag"></p>
+    </div>
+  </div>
+
+  <div class="vertrieb">Wenn ein Kunde sagt: „Ich will 10 kWp" – dann heißt das nicht automatisch: „Ich bekomme immer 10 kW." Das muss jeder Berater sauber erklären können.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     KAPITEL 3: Wechselrichter
+     ═══════════════════════════════════════════════════ -->
+<section id="wechselrichter">
+  <span class="section-num">Kapitel 3</span>
+  <h2>Der Wechselrichter – Übersetzer und Flaschenhals</h2>
+  <p class="lead">Die PV-Module erzeugen Gleichstrom (eine Art Strom, die nur in eine Richtung fließt). Dein Haus arbeitet aber mit Wechselstrom (der Strom aus der Steckdose). Der Wechselrichter wandelt den Gleichstrom in nutzbaren Wechselstrom um – aber er begrenzt auch, wie viel Leistung gleichzeitig durchs System kann.</p>
+
+  <div class="merksatz">Der Wechselrichter ist nicht nur Übersetzer. Er ist auch Flaschenhals.</div>
+
+  <div class="analogie">Stell dir eine Autobahn vor, die von 4 Spuren auf 2 Spuren verengt wird. Egal wie viele Autos kommen – durch die Engstelle passen nur so viele, wie die 2 Spuren zulassen.</div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Passende Dimensionierung</div>
+    <p>PV: <strong>10 kWp</strong>, Wechselrichter: <strong>10 kW</strong> → Die volle Spitzenleistung kann umgewandelt werden.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Überanlage – was passiert?</div>
+    <p>PV: <strong>15 kWp</strong>, Wechselrichter: <strong>10 kW</strong> → Wenn die Module gerade 13 kW liefern könnten, kann der Wechselrichter trotzdem nur 10 kW verarbeiten. 3 kW bleiben ungenutzt.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Warum ist das nicht automatisch schlimm?</div>
+    <p>Bei Ost-West-Anlagen haben Ost und West selten gleichzeitig den perfekten Peak. Ein etwas kleinerer Wechselrichter kann wirtschaftlich trotzdem sinnvoll sein, weil die Spitzen nur kurz auftreten.</p>
+  </div>
+
+  <!-- RECHNER 3: Wechselrichter -->
+  <div class="calc" id="calc-wr">
+    <div class="calc-title">Rechner: Wechselrichter als Flaschenhals</div>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label for="c3_pv">PV-Erzeugung aktuell</label>
+        <input type="number" id="c3_pv" value="12" min="0" max="100" step="0.5">
+        <div class="unit">in kW</div>
+      </div>
+      <div class="calc-field">
+        <label for="c3_wr">Wechselrichter-Leistung</label>
+        <input type="number" id="c3_wr" value="10" min="1" max="100" step="0.5">
+        <div class="unit">in kW</div>
+      </div>
+    </div>
+    <div class="calc-result" id="c3_result">
+      <div class="big" id="c3_nutzbar">10,0 kW</div>
+      <div class="label">nutzbar für Haus & Speicher</div>
+      <div class="detail" id="c3_detail"></div>
+    </div>
+    <div id="c3_msg"></div>
+  </div>
+
+  <div class="card card-orange">
+    <h3>Was bedeutet „Abregelung"?</h3>
+    <p>Wenn die PV-Module mehr Strom liefern als der Wechselrichter verarbeiten kann, wird der Überschuss einfach nicht genutzt – er wird „abgeregelt". Das ist kein Defekt, sondern eine bewusste Begrenzung des Wechselrichters.</p>
+  </div>
+
+  <div class="card card-green">
+    <h3>Vorteil eines größeren Wechselrichters</h3>
+    <p>Ein größerer Wechselrichter kann mehr Energie gleichzeitig verarbeiten. Das bedeutet: <strong>Weniger Abregelung</strong> bei Sonnenschein und <strong>weniger Netzbezug bei Leistungsspitzen</strong> (z.B. wenn Wallbox, Wärmepumpe und Herd gleichzeitig laufen). Je mehr Leistung der Wechselrichter durchlässt, desto mehr eigenen Solarstrom kannst du tatsächlich nutzen.</p>
+  </div>
+
+  <div class="vertrieb">Die richtige Frage ist nicht nur: „Wie groß ist die PV-Anlage?" Sondern auch: „Wie viel Leistung kann der Wechselrichter gleichzeitig verarbeiten?" Ein ausreichend dimensionierter Wechselrichter sorgt dafür, dass der Kunde bei Lastspitzen weniger teuren Netzstrom braucht.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     KAPITEL 4: Speicher
+     ═══════════════════════════════════════════════════ -->
+<section id="speicher">
+  <span class="section-num">Kapitel 4</span>
+  <h2>Was ist ein Speicher – und was nicht</h2>
+  <p class="lead">Ein Speicher wird in kWh angegeben. Er sagt erst mal nur, wie viel Energie hineinpasst – nicht, wie schnell er laden oder entladen kann.</p>
+
+  <div class="merksatz">kWh beim Speicher ist Eimergröße. Nicht Durchflussgeschwindigkeit.</div>
+
+  <div class="analogie">Ein Speicher ist wie ein Wassertank. Die Größe in Litern (= kWh) sagt dir, wie viel reinpasst. Aber der Wasserhahn (= Lade-/Entladeleistung) bestimmt, wie schnell das Wasser rein- oder rausfließt.</div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">5 kWh vs. 10 kWh</div>
+    <p>Ein <strong>10 kWh</strong> Speicher speichert doppelt so viel wie ein <strong>5 kWh</strong> Speicher. Aber daraus weißt du immer noch nicht, wie schnell er laden oder entladen kann.</p>
+  </div>
+
+  <div class="card card-green">
+    <h3>Was bedeutet „Laden" und „Entladen"?</h3>
+    <p><strong>Laden</strong> = Strom fließt in den Speicher hinein (z.B. tagsüber aus der PV-Anlage). <strong>Entladen</strong> = Strom fließt aus dem Speicher heraus (z.B. abends ins Haus). Die Geschwindigkeit, mit der das passiert, ist die Lade- bzw. Entladeleistung in kW.</p>
+  </div>
+
+  <h3>Was ist ein Ladezyklus?</h3>
+  <p>Ein <strong>Ladezyklus</strong> bedeutet: Der Speicher wird einmal komplett voll geladen und einmal komplett entladen. Das muss nicht am Stück passieren – auch zwei halbe Entladungen ergeben zusammen einen vollen Zyklus. Jeder Speicher hat eine begrenzte Anzahl an Ladezyklen, bevor seine Kapazität nachlässt (typisch: 6.000–10.000 Zyklen).</p>
+
+  <div class="analogie">Stell dir einen Akku vor wie einen Schwamm. Jedes Mal, wenn du ihn vollsaugst und wieder ausdrückst, nutzt er sich ein kleines bisschen ab. Nach sehr vielen Durchgängen nimmt er weniger Wasser auf als am Anfang.</div>
+
+  <div class="card card-green">
+    <h3>Vorteil eines größeren Speichers</h3>
+    <p>Ein größerer Speicher hat gleich <strong>drei Vorteile</strong>:</p>
+    <p><strong>1. Mehr Aufnahme- und Abgabeleistung:</strong> Bei gleicher C-Rate liefert ein 10 kWh Speicher doppelt so viel Leistung (kW) wie ein 5 kWh Speicher. Mehr Leistung heißt: mehr Strom gleichzeitig ins Haus liefern können.</p>
+    <p><strong>2. Weniger Ladezyklen pro Jahr:</strong> Ein großer Speicher muss seltener komplett entladen und wieder aufgeladen werden, weil er mehr Puffer hat. Weniger Zyklen = längere Lebensdauer.</p>
+    <p><strong>3. Mehr Eigenverbrauch:</strong> Mehr Speicherplatz bedeutet, dass mehr Solarstrom gespeichert statt ins Netz eingespeist wird. Das spart bares Geld.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Ladezyklen: Klein vs. groß</div>
+    <p>Angenommen, ein Haushalt verbraucht jeden Abend <strong>8 kWh</strong> aus dem Speicher:</p>
+    <div class="rechnung">5 kWh Speicher → ca. 1,6 Zyklen/Tag → ca. 584 Zyklen/Jahr</div>
+    <div class="rechnung">10 kWh Speicher → ca. 0,8 Zyklen/Tag → ca. 292 Zyklen/Jahr</div>
+    <p style="margin-top:8px;font-size:.9rem;color:#065f46"><strong>Der große Speicher hält bei gleichem Verbrauch doppelt so lange!</strong></p>
+    <p style="font-size:.85rem;color:#64748b">Hinweis: 1,6 Zyklen pro Tag bedeutet, dass der kleine Speicher tagsüber zweimal geladen und entladen werden muss. Das klappt nur bei ausreichend Sonnenstunden – im Winter ist oft nur 1 Zyklus pro Tag realistisch.</p>
+  </div>
+
+  <p>Und genau da kommt die <strong>C-Rate</strong> ins Spiel – das nächste Kapitel.</p>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     KAPITEL 5: C-Rate
+     ═══════════════════════════════════════════════════ -->
+<section id="c-rate">
+  <span class="section-num">Kapitel 5</span>
+  <h2>Die C-Rate – Geschwindigkeit des Speichers</h2>
+  <p class="lead">Die C-Rate beschreibt das Verhältnis von Lade- oder Entladeleistung zur Speicherkapazität. Einfach gesagt: Sie sagt, wie schnell der Speicher leer oder voll werden kann.</p>
+
+  <div class="merksatz">C-Rate ist die Geschwindigkeit des Speichers. Großer Tank + kleiner Zapfhahn = langsamer Speicher.</div>
+
+  <div class="analogie">Die C-Rate ist der Zapfhahn am Tank. Ein riesiger Tank (viele kWh) mit einem winzigen Zapfhahn (niedrige C-Rate) gibt trotzdem nur ein Rinnsal ab. Ein kleiner Tank mit großem Zapfhahn ist schnell leer.</div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">1C – volle Geschwindigkeit</div>
+    <p>10 kWh Speicher mit <strong>1C</strong> → kann mit <strong>10 kW</strong> laden/entladen → in 1 Stunde voll oder leer.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">0,5C – halbe Geschwindigkeit</div>
+    <p>10 kWh Speicher mit <strong>0,5C</strong> → kann mit <strong>5 kW</strong> laden/entladen → braucht 2 Stunden.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">0,2C – langsam</div>
+    <p>10 kWh Speicher mit <strong>0,2C</strong> → kann nur mit <strong>2 kW</strong> laden/entladen → braucht 5 Stunden.</p>
+  </div>
+
+  <!-- RECHNER 4: C-Rate -->
+  <div class="calc" id="calc-crate">
+    <div class="calc-title">Rechner: C-Rate verstehen</div>
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label for="c4_kap">Speicherkapazität</label>
+        <input type="number" id="c4_kap" value="10" min="1" max="200" step="0.5">
+        <div class="unit">in kWh</div>
+      </div>
+      <div class="calc-field">
+        <label for="c4_crate">C-Rate</label>
+        <select id="c4_crate">
+          <option value="0.2">0,2C (langsam)</option>
+          <option value="0.25">0,25C</option>
+          <option value="0.5" selected>0,5C (Standard)</option>
+          <option value="0.75">0,75C</option>
+          <option value="1">1,0C (schnell)</option>
+          <option value="1.5">1,5C</option>
+          <option value="2">2,0C (sehr schnell)</option>
+        </select>
+      </div>
+    </div>
+    <div class="calc-result" id="c4_result">
+      <div class="big" id="c4_leistung">5,0 kW</div>
+      <div class="label">maximale Lade-/Entladeleistung</div>
+      <div class="detail" id="c4_detail"></div>
+    </div>
+    <div id="c4_msg"></div>
+  </div>
+
+  <div class="vertrieb">Ein großer Speicher ist nicht automatisch ein leistungsstarker Speicher. Entscheidend ist die Kombination aus Kapazität (kWh) und C-Rate.</div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     KAPITEL 6: Energiefluss
+     ═══════════════════════════════════════════════════ -->
+<section id="energiefluss">
+  <span class="section-num">Kapitel 6</span>
+  <h2>Das Gesamtsystem – Energieflüsse verstehen</h2>
+  <p class="lead">Jetzt setzen wir alles zusammen. Ein paar Begriffe vorab:</p>
+
+  <div class="card card-blue">
+    <p><strong>Das Netz</strong> = das öffentliche Stromnetz, also der Strom aus der Steckdose, den der Energieversorger liefert. <strong>Netzbezug</strong> = Strom, den du vom Versorger kaufst. <strong>Einspeisung</strong> = Überschüssiger Solarstrom, den du ins öffentliche Netz abgibst. Dafür bekommst du eine Einspeisevergütung (aktuell deutlich weniger, als du für Netzstrom bezahlst).</p>
+  </div>
+
+  <p>In einem PV-System mit Speicher geht es immer um vier Fragen:</p>
+
+  <div class="card card-green">
+    <p style="margin:0"><strong>1.</strong> Wie viel kommt gerade vom Dach? &nbsp;·&nbsp; <strong>2.</strong> Wie viel braucht gerade das Haus? &nbsp;·&nbsp; <strong>3.</strong> Wie viel kann der Wechselrichter verarbeiten? &nbsp;·&nbsp; <strong>4.</strong> Wie viel kann der Speicher gerade aufnehmen oder abgeben?</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Tag, Sonne, Speicher leer</div>
+    <p>PV: 9 kW · Haus: 3 kW · Speicher kann mit 2,5 kW laden</p>
+    <div class="rechnung">3 kW → Haus &nbsp;|&nbsp; 2,5 kW → Speicher &nbsp;|&nbsp; 3,5 kW → Netz</div>
+    <p style="margin-top:8px;font-size:.9rem;color:#64748b">Nicht weil zu wenig Speicherplatz da ist – sondern weil die Ladeleistung begrenzt ist.</p>
+  </div>
+
+  <div class="beispiel">
+    <div class="beispiel-label">Abend, keine Sonne</div>
+    <p>PV: 0 kW · Haus: 4 kW · Speicher hat 10 kWh · Speicher kann 3 kW abgeben</p>
+    <div class="rechnung">3 kW ← Speicher &nbsp;|&nbsp; 1 kW ← Netz</div>
+    <p style="margin-top:8px;font-size:.9rem;color:#64748b">Der Speicher ist nicht leer – er ist nur in seiner Abgabeleistung begrenzt.</p>
+  </div>
+
+  <!-- RECHNER 5: Energiefluss-Simulator -->
+  <div class="calc" id="calc-flow">
+    <div class="calc-title">Simulator: Energieflüsse im PV-System</div>
+
+    <div class="calc-grid">
+      <div class="calc-field">
+        <label for="c5_pv">PV-Erzeugung: <span class="slider-value" id="c5_pv_v">8,0 kW</span></label>
+        <input type="range" id="c5_pv" min="0" max="25" step="0.5" value="8">
+      </div>
+      <div class="calc-field">
+        <label for="c5_haus">Hausverbrauch: <span class="slider-value" id="c5_haus_v">3,0 kW</span></label>
+        <input type="range" id="c5_haus" min="0" max="20" step="0.5" value="3">
+      </div>
+      <div class="calc-field">
+        <label for="c5_wr">Wechselrichter: <span class="slider-value" id="c5_wr_v">10,0 kW</span></label>
+        <input type="range" id="c5_wr" min="3" max="30" step="0.5" value="10">
+      </div>
+      <div class="calc-field">
+        <label for="c5_sp_kap">Speicher-Kapazität: <span class="slider-value" id="c5_sp_kap_v">10,0 kWh</span></label>
+        <input type="range" id="c5_sp_kap" min="0" max="30" step="0.5" value="10">
+      </div>
+      <div class="calc-field">
+        <label for="c5_sp_soc">Ladestand: <span class="slider-value" id="c5_sp_soc_v">30 %</span></label>
+        <input type="range" id="c5_sp_soc" min="0" max="100" step="5" value="30">
+      </div>
+      <div class="calc-field">
+        <label for="c5_crate">C-Rate</label>
+        <select id="c5_crate">
+          <option value="0.25">0,25C</option>
+          <option value="0.5" selected>0,5C</option>
+          <option value="0.75">0,75C</option>
+          <option value="1">1,0C</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="preset-btns">
+      <button class="preset-btn" onclick="setFlow(8,3,10,10,30,0.5)">☀️ Tag, Sonne, Speicher leer</button>
+      <button class="preset-btn" onclick="setFlow(0,4,10,10,80,0.5)">🌙 Abend, keine Sonne</button>
+      <button class="preset-btn" onclick="setFlow(12,2,8,5,10,0.5)">⚡ Viel PV, kleiner WR</button>
+      <button class="preset-btn" onclick="setFlow(0,11,10,10,95,0.5)">🔌 Wallbox + Haus</button>
+      <button class="preset-btn" onclick="setFlow(15,1,10,10,90,0.5)">🔋 Speicher fast voll</button>
+    </div>
+
+    <div class="flow-visual">
+
+    <!-- SVG: Speicher LINKS, Haus RECHTS -->
+    <div class="flow-svg-wrap">
+      <svg id="flowSvg" viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg">
+        <!-- Linien -->
+        <line id="fl_pv_wr" x1="360" y1="72" x2="360" y2="132" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+        <line id="fl_wr_sp" x1="290" y1="180" x2="148" y2="228" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+        <line id="fl_wr_haus" x1="430" y1="180" x2="572" y2="228" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+        <line id="fl_wr_netz" x1="360" y1="200" x2="360" y2="348" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+        <line id="fl_sp_haus" x1="230" y1="270" x2="500" y2="270" stroke="#e2e8f0" stroke-width="0" stroke-linecap="round"/>
+        <line id="fl_verlust" x1="460" y1="145" x2="640" y2="90" stroke="#e2e8f0" stroke-width="0" stroke-linecap="round"/>
+
+        <!-- PV -->
+        <rect x="265" y="10" width="190" height="62" rx="14" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+        <text x="360" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#713f12">☀️ PV-ERZEUGUNG</text>
+        <text id="fd_pv" x="360" y="60" text-anchor="middle" font-size="22" font-weight="800" fill="#713f12">8,0 kW</text>
+
+        <!-- Wechselrichter -->
+        <rect x="278" y="132" width="164" height="52" rx="10" fill="#c4b5fd" stroke="#8b5cf6" stroke-width="2"/>
+        <text x="360" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="#5b21b6">⚡ WECHSELRICHTER</text>
+        <text id="fd_wr" x="360" y="175" text-anchor="middle" font-size="18" font-weight="800" fill="#5b21b6">10,0 kW</text>
+
+        <!-- SPEICHER (LINKS) mit Batterie-Visualisierung -->
+        <rect x="38" y="224" width="220" height="80" rx="14" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" id="fd_sp_box"/>
+        <text x="148" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">🔋 SPEICHER</text>
+        <text id="fd_sp" x="108" y="276" text-anchor="middle" font-size="18" font-weight="800" fill="#1e3a8a">10 kWh</text>
+        <text id="fd_sp_soc" x="198" y="276" text-anchor="middle" font-size="15" font-weight="700" fill="#3b82f6">30%</text>
+        <!-- Batterie-Füllstandsanzeige -->
+        <rect x="56" y="290" width="184" height="10" rx="5" fill="#e2e8f0"/>
+        <rect id="fd_sp_bar" x="56" y="290" width="55" height="10" rx="5" fill="#3b82f6">
+          <animate id="fd_sp_pulse" attributeName="opacity" values="1;.6;1" dur="1.2s" repeatCount="indefinite" begin="indefinite"/>
+        </rect>
+        <!-- Speicher-Status-Text -->
+        <text id="fd_sp_status" x="148" y="314" text-anchor="middle" font-size="11" font-weight="700" fill="#3b82f6">Inaktiv</text>
+
+        <!-- HAUS (RECHTS) -->
+        <rect x="462" y="224" width="220" height="80" rx="14" fill="#fca5a5" stroke="#ef4444" stroke-width="2"/>
+        <text x="572" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">🏠 HAUSVERBRAUCH</text>
+        <text id="fd_haus" x="572" y="278" text-anchor="middle" font-size="22" font-weight="800" fill="#991b1b">3,0 kW</text>
+
+        <!-- NETZ -->
+        <rect x="265" y="348" width="190" height="62" rx="14" fill="#fdba74" stroke="#ea580c" stroke-width="2"/>
+        <text x="360" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">🔌 STROMNETZ</text>
+        <text id="fd_netz" x="360" y="400" text-anchor="middle" font-size="22" font-weight="800" fill="#9a3412">0,0 kW</text>
+
+        <!-- Abregelung -->
+        <g id="fd_verlust_g" style="display:none">
+          <rect x="570" y="64" width="140" height="50" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+          <text x="640" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="#92400e">⚡ ABREGELUNG</text>
+          <text id="fd_verlust_val" x="640" y="106" text-anchor="middle" font-size="18" font-weight="800" fill="#92400e">0 kW</text>
+        </g>
+
+        <!-- Linienbeschriftungen -->
+        <text id="fl_label_pv_wr" x="380" y="108" font-size="11" font-weight="700" fill="#8b5cf6" style="display:none"></text>
+        <text id="fl_label_sp" x="180" y="210" font-size="11" font-weight="700" fill="#2563eb" style="display:none"></text>
+        <text id="fl_label_haus" x="490" y="210" font-size="11" font-weight="700" fill="#dc2626" style="display:none"></text>
+        <text id="fl_label_netz" x="380" y="326" font-size="11" font-weight="700" fill="#ea580c" style="display:none"></text>
+      </svg>
+    </div>
+
+    <!-- Intelligente Klartext-Erklärung -->
+    <div class="flow-narrative" id="flowNarrative">
+      <div style="font-weight:700;margin-bottom:8px;color:#0f172a">Was passiert gerade im System?</div>
+      <div id="flowSteps"></div>
+    </div>
+
+    <!-- Bilanz -->
+    <div class="flow-bilanz" id="flowBilanz">
+      <div class="flow-bilanz-card bilanz-eigen">
+        <span class="bilanz-val" id="bilanz_eigen">100%</span>
+        <span class="bilanz-label">Eigenversorgung</span>
+      </div>
+      <div class="flow-bilanz-card bilanz-netz" id="bilanz_netz_card">
+        <span class="bilanz-val" id="bilanz_netz">0%</span>
+        <span class="bilanz-label">Netzbezug</span>
+      </div>
+      <div class="flow-bilanz-card bilanz-sp" id="bilanz_sp_card">
+        <span class="bilanz-val" id="bilanz_sp">–</span>
+        <span class="bilanz-label">Speicher-Leistung</span>
+      </div>
+      <div class="flow-bilanz-card bilanz-einsp" id="bilanz_einsp_card">
+        <span class="bilanz-val" id="bilanz_einsp">0 kW</span>
+        <span class="bilanz-label">Einspeisung</span>
+      </div>
+      <div class="flow-bilanz-card bilanz-verlust" id="bilanz_verlust_card" style="display:none">
+        <span class="bilanz-val" id="bilanz_verlust">0 kW</span>
+        <span class="bilanz-label">Verschenkt (Abregelung)</span>
+      </div>
+    </div>
+
+    </div><!-- /flow-visual -->
+
+    <div id="c5_msgs" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     ZUSAMMENFASSUNG: 5 Merksätze
+     ═══════════════════════════════════════════════════ -->
+<section id="zusammenfassung">
+  <span class="section-num">Zusammenfassung</span>
+  <h2>Die 7 Merksätze für Vertriebler</h2>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="num">1</div>
+      <h4>kW = Momentanleistung</h4>
+      <p>Wie viel <em>gerade jetzt</em> passiert. Wie stark der Wasserstrahl ist.</p>
+    </div>
+    <div class="summary-card">
+      <div class="num">2</div>
+      <h4>kWh = Energiemenge über Zeit</h4>
+      <p>Leistung × Zeit. Wie viel Wasser im Eimer gelandet ist.</p>
+    </div>
+    <div class="summary-card">
+      <div class="num">3</div>
+      <h4>kWp = Normleistung unter STC</h4>
+      <p>Die Leistung unter standardisierten Testbedingungen (1.000 W/m², 25 °C) – nicht das, was die Anlage im Alltag ständig liefert.</p>
+    </div>
+    <div class="summary-card">
+      <div class="num">4</div>
+      <h4>Wechselrichter = Flaschenhals</h4>
+      <p>Begrenzt, wie viel Leistung durchs System kann. Größerer WR = mehr nutzbare Energie, weniger Netzbezug bei Lastspitzen.</p>
+    </div>
+    <div class="summary-card">
+      <div class="num">5</div>
+      <h4>C-Rate = Speicher-Geschwindigkeit</h4>
+      <p>Wie schnell der Speicher laden und entladen kann. Großer Tank ≠ schneller Tank.</p>
+    </div>
+    <div class="summary-card">
+      <div class="num">6</div>
+      <h4>Größerer Speicher = längere Lebensdauer</h4>
+      <p>Weniger Ladezyklen pro Jahr + mehr Leistung bei gleicher C-Rate. Ein größerer Akku hält länger und kann mehr gleichzeitig liefern.</p>
+    </div>
+    <div class="summary-card">
+      <div class="num">7</div>
+      <h4>Immer das Gesamtsystem betrachten</h4>
+      <p>PV + Wechselrichter + Speicher + Verbrauch müssen zueinander passen. Einzeln betrachtet ergibt nichts Sinn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     TYPISCHE FEHLER
+     ═══════════════════════════════════════════════════ -->
+<section id="fehler">
+  <span class="section-num">Achtung</span>
+  <h2>5 typische Fehler, die du vermeiden musst</h2>
+  <p class="lead">Diese Denkfehler passieren Kunden und Beratern gleichermaßen.</p>
+
+  <div class="fehler-card" onclick="this.classList.toggle('open')">
+    <div class="fehler-header">Fehler 1: „10 kWp heißt, dass immer 10 kW anliegen"</div>
+    <div class="fehler-body">
+      <p>kWp beschreibt die installierte Spitzenleistung unter Laborbedingungen. In der Praxis liefert eine 10 kWp Anlage je nach Tageszeit, Wetter und Ausrichtung oft nur 2–7 kW. Abends liefert sie 0 kW – obwohl sie immer noch 10 kWp installiert hat.</p>
+      <p><strong>Richtig formulieren:</strong> „Ihre 10 kWp Anlage kann bei optimalen Bedingungen bis zu 10 kW liefern. Im Alltag schwankt die tatsächliche Leistung."</p>
+    </div>
+  </div>
+
+  <div class="fehler-card" onclick="this.classList.toggle('open')">
+    <div class="fehler-header">Fehler 2: „10 kWh Speicher heißt, er kann auch 10 kW liefern"</div>
+    <div class="fehler-body">
+      <p>kWh ist die Energiemenge (Eimergröße). Die tatsächliche Lade-/Entladeleistung hängt von der C-Rate ab. Ein 10 kWh Speicher mit 0,5C kann nur 5 kW liefern – egal wie voll er ist.</p>
+      <p><strong>Richtig formulieren:</strong> „Der Speicher fasst 10 kWh, kann aber nur mit X kW laden oder entladen."</p>
+    </div>
+  </div>
+
+  <div class="fehler-card" onclick="this.classList.toggle('open')">
+    <div class="fehler-header">Fehler 3: „Großer Speicher hilft immer"</div>
+    <div class="fehler-body">
+      <p>Ein großer Speicher hilft nicht, wenn der Wechselrichter oder die C-Rate limitieren. Wenn das Haus 8 kW braucht, der Wechselrichter aber nur 6 kW schafft, kommt der Rest aus dem Netz – egal wie voll der Speicher ist.</p>
+      <p><strong>Richtig:</strong> PV, Speicher und Wechselrichter immer als System betrachten.</p>
+    </div>
+  </div>
+
+  <div class="fehler-card" onclick="this.classList.toggle('open')">
+    <div class="fehler-header">Fehler 4: „Voller Speicher = kein Netzbezug"</div>
+    <div class="fehler-body">
+      <p>Ein voller Speicher schützt nicht automatisch vor Netzbezug bei hohen Lasten. Wenn Wallbox (11 kW) + Haus (3 kW) = 14 kW ziehen, aber der Wechselrichter nur 10 kW kann, kommen mindestens 4 kW aus dem Netz.</p>
+      <p><strong>Richtig formulieren:</strong> „Der Speicher deckt einen Teil Ihres Bedarfs. Bei Spitzenlasten kommt ergänzend Strom aus dem Netz."</p>
+    </div>
+  </div>
+
+  <div class="fehler-card" onclick="this.classList.toggle('open')">
+    <div class="fehler-header">Fehler 5: „Mehr Module = automatisch mehr Eigenversorgung"</div>
+    <div class="fehler-body">
+      <p>Mehr Module erzeugen zwar mehr Strom, aber wenn der Wechselrichter zu klein ist, wird die Mehrleistung abgeregelt. Und wenn der Speicher voll ist, geht der Überschuss ins Netz – oft zu schlechten Konditionen.</p>
+      <p><strong>Richtig:</strong> Die Anlage als Gesamtsystem dimensionieren: Module + Wechselrichter + Speicher + Verbrauchsprofil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════
+     QUIZ
+     ═══════════════════════════════════════════════════ -->
+<section id="quiz">
+  <span class="section-num">Selbsttest</span>
+  <h2>Hast du alles verstanden?</h2>
+  <p class="lead">50 Fragen – von einfach bis Experte. Klicke auf die richtige Antwort. Die Schwierigkeit steigt mit jeder Frage.</p>
+
+  <div class="quiz-progress" id="quizProgress">
+    <span id="qpText">Frage 0 / 50 · <strong>0 richtig</strong></span>
+    <span class="qp-bar"><span class="qp-fill" id="qpFill" style="width:0%"></span></span>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <div id="quizScore" class="quiz-score" style="display:none">
+    <div class="big" id="quizScoreNum"></div>
+    <div class="label" id="quizScoreText"></div>
+    <div style="margin-top:20px">
+      <button class="btn btn-primary" onclick="resetQuiz()">Quiz wiederholen</button>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<!-- ═══════════════════════════════════════════════════════
+     JAVASCRIPT – ALLES IN EINER DATEI
+     ═══════════════════════════════════════════════════════ -->
+<script>
+// ─── HILFSFUNKTIONEN ────────────────────────────────
+function fmt(n, d) {
+  if (d === undefined) d = 1;
+  return n.toFixed(d).replace('.', ',');
+}
+function $(id) { return document.getElementById(id); }
+function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+// ─── RECHNER 1: kW ↔ kWh ───────────────────────────
+function calcKwh() {
+  var kw = parseFloat($('c1_kw').value) || 0;
+  var zeit = parseFloat($('c1_zeit').value) || 0;
+  var kwh = kw * zeit;
+  var kosten = kwh * 0.30;
+  $('c1_kwh').textContent = fmt(kwh, 2) + ' kWh';
+  $('c1_detail').textContent = fmt(kw,1) + ' kW × ' + fmt(zeit,2) + ' h = ' + fmt(kwh,2) + ' kWh';
+  $('c1_kosten').textContent = 'Stromkosten ca. ' + fmt(kosten,2) + ' € (bei 0,30 €/kWh)';
+}
+
+function setCalc1(kw, h) {
+  $('c1_kw').value = kw;
+  $('c1_zeit').value = h;
+  calcKwh();
+}
+
+$('c1_kw').addEventListener('input', calcKwh);
+$('c1_zeit').addEventListener('input', calcKwh);
+
+// ─── RECHNER 2: kWp-Simulator ──────────────────────
+function sonnenkurve(stunde) {
+  // Gaußkurve um 12:30 Uhr (Sonnenhöchststand Deutschland)
+  var peak = 12.5;
+  var sigma = 3.5;
+  var diff = stunde - peak;
+  var faktor = Math.exp(-(diff * diff) / (2 * sigma * sigma));
+  // Vor 5:30 und nach 21:00 ist es dunkel
+  if (stunde < 5.5 || stunde > 21) faktor = 0;
+  return faktor;
+}
+
+function calcKwp() {
+  var kwp = parseFloat($('c2_kwp').value) || 10;
+  var wetter = parseFloat($('c2_wetter').value);
+  var zeit = parseFloat($('c2_zeit').value);
+
+  var h = Math.floor(zeit);
+  var m = Math.round((zeit - h) * 60);
+  var zeitStr = (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  $('c2_zeit_label').textContent = zeitStr;
+
+  var sunFactor = sonnenkurve(zeit);
+  var aktuell = kwp * sunFactor * wetter;
+  aktuell = Math.max(0, aktuell);
+  var prozent = kwp > 0 ? (aktuell / kwp * 100) : 0;
+
+  $('c2_kw').textContent = fmt(aktuell, 1) + ' kW';
+  $('c2_prozent').textContent = Math.round(prozent) + ' % der Nennleistung';
+
+  var wetterText = $('c2_wetter').options[$('c2_wetter').selectedIndex].text;
+  $('c2_detail').textContent = 'Um ' + zeitStr + ' bei ' + wetterText.substring(2).trim() + 'm Wetter liefert die ' + fmt(kwp,0) + ' kWp Anlage ca. ' + fmt(aktuell,1) + ' kW';
+
+  // Tagesverlauf-Chart
+  var chart = $('c2_chart');
+  chart.innerHTML = '';
+  var maxKw = kwp * wetter;
+  var tagesertrag = 0;
+
+  for (var s = 5; s <= 21; s += 0.5) {
+    var sf = sonnenkurve(s);
+    var kw = kwp * sf * wetter;
+    tagesertrag += kw * 0.5; // 0.5h Intervall
+    var pct = maxKw > 0 ? (kw / maxKw * 100) : 0;
+    var bar = document.createElement('div');
+    bar.style.cssText = 'flex:1;background:' + (s === zeit ? '#059669' : '#86efac') + ';border-radius:2px 2px 0 0;min-height:2px;height:' + pct + '%;transition:height .3s';
+    bar.title = (Math.floor(s) < 10 ? '0' : '') + Math.floor(s) + ':' + (s % 1 ? '30' : '00') + ' → ' + fmt(kw, 1) + ' kW';
+    chart.appendChild(bar);
+  }
+
+  $('c2_tagesertrag').textContent = 'Geschätzter Tagesertrag: ca. ' + fmt(tagesertrag, 0) + ' kWh';
+}
+
+$('c2_kwp').addEventListener('input', calcKwp);
+$('c2_wetter').addEventListener('change', calcKwp);
+$('c2_zeit').addEventListener('input', calcKwp);
+
+// ─── RECHNER 3: Wechselrichter ──────────────────────
+function calcWR() {
+  var pv = parseFloat($('c3_pv').value) || 0;
+  var wr = parseFloat($('c3_wr').value) || 0;
+  var nutzbar = Math.min(pv, wr);
+  var verlust = Math.max(0, pv - wr);
+
+  $('c3_nutzbar').textContent = fmt(nutzbar, 1) + ' kW';
+
+  var msgEl = $('c3_msg');
+  msgEl.innerHTML = '';
+
+  if (verlust > 0) {
+    $('c3_detail').textContent = 'Von ' + fmt(pv,1) + ' kW PV-Erzeugung können nur ' + fmt(wr,1) + ' kW durch den Wechselrichter.';
+    msgEl.innerHTML = '<div class="calc-warning">' + fmt(verlust,1) + ' kW gehen verloren (Abregelung), weil der Wechselrichter auf ' + fmt(wr,1) + ' kW begrenzt ist.</div>';
+  } else {
+    $('c3_detail').textContent = 'Alle ' + fmt(pv,1) + ' kW können vollständig verarbeitet werden.';
+    msgEl.innerHTML = '<div class="calc-ok">Kein Verlust – der Wechselrichter hat genug Kapazität.</div>';
+  }
+}
+
+$('c3_pv').addEventListener('input', calcWR);
+$('c3_wr').addEventListener('input', calcWR);
+
+// ─── RECHNER 4: C-Rate ──────────────────────────────
+function calcCRate() {
+  var kap = parseFloat($('c4_kap').value) || 0;
+  var crate = parseFloat($('c4_crate').value) || 0.5;
+  var leistung = kap * crate;
+  var ladezeit = crate > 0 ? (1 / crate) : Infinity;
+
+  $('c4_leistung').textContent = fmt(leistung, 1) + ' kW';
+  $('c4_detail').textContent = fmt(kap,1) + ' kWh × ' + fmt(crate,2) + ' = ' + fmt(leistung,1) + ' kW | Theoretische Ladezeit: ' + fmt(ladezeit,1) + ' Stunden';
+
+  var msgEl = $('c4_msg');
+  msgEl.innerHTML = '';
+  if (crate <= 0.25) {
+    msgEl.innerHTML = '<div class="calc-warning">Niedrige C-Rate: Der Speicher ist langsam. Bei hohem Verbrauch muss mehr aus dem Netz kommen.</div>';
+  } else if (crate >= 1.5) {
+    msgEl.innerHTML = '<div class="calc-warning">Sehr hohe C-Rate: Prüfe, ob Wechselrichter diese Leistung auch liefern kann.</div>';
+  } else {
+    msgEl.innerHTML = '<div class="calc-ok">Typischer Bereich für Hausbatterien (0,5C bis 1C).</div>';
+  }
+}
+
+$('c4_kap').addEventListener('input', calcCRate);
+$('c4_crate').addEventListener('change', calcCRate);
+
+// ─── RECHNER 5: Energiefluss-Simulator (intelligent) ──────
+
+function setLine(id, kw, color, active, reverse) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (kw > 0.01) {
+    var w = clamp(2 + kw * 1.1, 2, 14);
+    el.setAttribute('stroke', color);
+    el.setAttribute('stroke-width', w);
+    el.className.baseVal = active ? (reverse ? 'flow-line-reverse' : 'flow-line-active') : '';
+  } else {
+    el.setAttribute('stroke', '#e2e8f0');
+    el.setAttribute('stroke-width', 4);
+    el.className.baseVal = '';
+  }
+}
+
+function setLabel(id, text, show) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.style.display = show ? '' : 'none';
+}
+
+function calcFlow() {
+  var pvRaw = parseFloat($('c5_pv').value) || 0;
+  var haus = parseFloat($('c5_haus').value) || 0;
+  var wrMax = parseFloat($('c5_wr').value) || 10;
+  var spKap = parseFloat($('c5_sp_kap').value) || 0;
+  var spSOC = parseFloat($('c5_sp_soc').value) || 0;
+  var crate = parseFloat($('c5_crate').value) || 0.5;
+
+  $('c5_pv_v').textContent = fmt(pvRaw,1) + ' kW';
+  $('c5_haus_v').textContent = fmt(haus,1) + ' kW';
+  $('c5_wr_v').textContent = fmt(wrMax,1) + ' kW';
+  $('c5_sp_kap_v').textContent = fmt(spKap,1) + ' kWh';
+  $('c5_sp_soc_v').textContent = Math.round(spSOC) + ' %';
+
+  // --- Berechnung ---
+  var maxSpLeistung = spKap * crate;
+  var spEnergie = spKap * spSOC / 100;
+  var pvVerfuegbar = Math.min(pvRaw, wrMax);
+  var abregelung = Math.max(0, pvRaw - wrMax);
+  var zuHaus = Math.min(pvVerfuegbar, haus);
+  var pvRest = pvVerfuegbar - zuHaus;
+  var hausDefizit = haus - zuHaus;
+  var zuSpeicher = 0;
+  if (pvRest > 0 && spSOC < 100 && spKap > 0) {
+    zuSpeicher = Math.min(pvRest, maxSpLeistung, spKap - spEnergie);
+  }
+  var pvNachSpeicher = pvRest - zuSpeicher;
+  var ausSpeicher = 0;
+  if (hausDefizit > 0 && spEnergie > 0 && spKap > 0) {
+    var wrFrei = wrMax - pvVerfuegbar;
+    ausSpeicher = Math.min(hausDefizit, maxSpLeistung, spEnergie, Math.max(0, wrFrei));
+  }
+  var restDefizit = hausDefizit - ausSpeicher;
+  var insNetz = Math.max(0, pvNachSpeicher);
+  var ausNetz = Math.max(0, restDefizit);
+
+  // --- SVG aktualisieren ---
+  $('fd_pv').textContent = fmt(pvRaw,1) + ' kW';
+  $('fd_wr').textContent = fmt(wrMax,1) + ' kW';
+  $('fd_haus').textContent = fmt(haus,1) + ' kW';
+  $('fd_sp').textContent = fmt(spKap,0) + ' kWh';
+  $('fd_sp_soc').textContent = Math.round(spSOC) + '%';
+
+  // Speicher-Füllstandsbalken + Pulsieren
+  var spBar = document.getElementById('fd_sp_bar');
+  if (spBar) {
+    spBar.setAttribute('width', Math.max(2, 184 * spSOC / 100));
+    if (zuSpeicher > 0) {
+      spBar.setAttribute('fill', '#3b82f6');
+      spBar.querySelector('animate').beginElement();
+    } else if (ausSpeicher > 0) {
+      spBar.setAttribute('fill', '#f59e0b');
+      spBar.querySelector('animate').beginElement();
+    } else {
+      spBar.setAttribute('fill', '#3b82f6');
+    }
+  }
+  // Speicher-Status
+  var spStatus = document.getElementById('fd_sp_status');
+  if (spStatus) {
+    if (zuSpeicher > 0) { spStatus.textContent = '⬆ LÄDT +' + fmt(zuSpeicher,1) + ' kW'; spStatus.setAttribute('fill','#2563eb'); }
+    else if (ausSpeicher > 0) { spStatus.textContent = '⬇ ENTLÄDT -' + fmt(ausSpeicher,1) + ' kW'; spStatus.setAttribute('fill','#d97706'); }
+    else if (spSOC >= 100) { spStatus.textContent = '● VOLL'; spStatus.setAttribute('fill','#16a34a'); }
+    else if (spSOC <= 0) { spStatus.textContent = '○ LEER'; spStatus.setAttribute('fill','#dc2626'); }
+    else { spStatus.textContent = '– Inaktiv'; spStatus.setAttribute('fill','#94a3b8'); }
+  }
+  // Speicher-Box Farbe
+  var spBox = document.getElementById('fd_sp_box');
+  if (spBox) {
+    if (zuSpeicher > 0) spBox.setAttribute('fill','#bfdbfe');
+    else if (ausSpeicher > 0) spBox.setAttribute('fill','#fef3c7');
+    else spBox.setAttribute('fill','#dbeafe');
+  }
+
+  // Netz
+  if (insNetz > 0) $('fd_netz').textContent = '↑ ' + fmt(insNetz,1) + ' kW';
+  else if (ausNetz > 0) $('fd_netz').textContent = '↓ ' + fmt(ausNetz,1) + ' kW';
+  else $('fd_netz').textContent = '0,0 kW';
+
+  // --- Linien ---
+  setLine('fl_pv_wr', pvVerfuegbar, '#eab308', true, false);
+  setLine('fl_wr_haus', zuHaus, '#ef4444', true, false);
+  setLine('fl_wr_sp', zuSpeicher, '#3b82f6', true, false);
+  setLine('fl_sp_haus', ausSpeicher, '#f59e0b', true, false);
+  if (insNetz > 0) setLine('fl_wr_netz', insNetz, '#16a34a', true, false);
+  else if (ausNetz > 0) setLine('fl_wr_netz', ausNetz, '#ea580c', true, true);
+  else setLine('fl_wr_netz', 0, '#e2e8f0', false, false);
+  if (abregelung > 0) {
+    setLine('fl_verlust', abregelung, '#d97706', true, false);
+    $('fd_verlust_g').style.display = '';
+    $('fd_verlust_val').textContent = fmt(abregelung,1) + ' kW';
+  } else {
+    setLine('fl_verlust', 0, '#e2e8f0', false, false);
+    $('fd_verlust_g').style.display = 'none';
+  }
+
+  // --- Labels auf Linien ---
+  setLabel('fl_label_pv_wr', fmt(pvVerfuegbar,1) + ' kW', pvVerfuegbar > 0.01);
+  setLabel('fl_label_haus', fmt(zuHaus,1) + ' kW', zuHaus > 0.01);
+  var spLbl = zuSpeicher > 0 ? '+'+fmt(zuSpeicher,1)+' kW' : ausSpeicher > 0 ? '-'+fmt(ausSpeicher,1)+' kW' : '';
+  setLabel('fl_label_sp', spLbl, zuSpeicher > 0.01 || ausSpeicher > 0.01);
+  var nLbl = insNetz > 0 ? '↑'+fmt(insNetz,1)+' kW' : ausNetz > 0 ? '↓'+fmt(ausNetz,1)+' kW' : '';
+  setLabel('fl_label_netz', nLbl, insNetz > 0.01 || ausNetz > 0.01);
+
+  // --- Bilanz-Karten ---
+  var eigenPct = haus > 0 ? Math.min(100, Math.round((zuHaus + ausSpeicher) / haus * 100)) : 0;
+  $('bilanz_eigen').textContent = eigenPct + '%';
+  var netzPct = haus > 0 ? Math.round(ausNetz / haus * 100) : 0;
+  $('bilanz_netz').textContent = netzPct + '%';
+  $('bilanz_netz_card').style.display = haus > 0 ? '' : 'none';
+  if (zuSpeicher > 0) { $('bilanz_sp').textContent = '+'+fmt(zuSpeicher,1)+' kW'; $('bilanz_sp_card').querySelector('.bilanz-label').textContent = 'Speicher lädt'; }
+  else if (ausSpeicher > 0) { $('bilanz_sp').textContent = '-'+fmt(ausSpeicher,1)+' kW'; $('bilanz_sp_card').querySelector('.bilanz-label').textContent = 'Speicher entlädt'; }
+  else { $('bilanz_sp').textContent = '–'; $('bilanz_sp_card').querySelector('.bilanz-label').textContent = 'Speicher inaktiv'; }
+  $('bilanz_einsp').textContent = fmt(insNetz,1) + ' kW';
+  $('bilanz_einsp_card').style.display = insNetz > 0.01 ? '' : 'none';
+  $('bilanz_verlust').textContent = fmt(abregelung,1) + ' kW';
+  $('bilanz_verlust_card').style.display = abregelung > 0.01 ? '' : 'none';
+
+  // ═══ INTELLIGENTE KLARTEXT-ERKLÄRUNG ═══
+  var steps = [];
+
+  // Schritt 1: PV-Erzeugung
+  if (pvRaw > 0) {
+    steps.push({cls:'fn-pv', text:'<span class="fn-strong">☀️ Die PV-Anlage erzeugt ' + fmt(pvRaw,1) + ' kW.</span>' + (abregelung > 0 ? ' Aber der Wechselrichter kann nur ' + fmt(wrMax,1) + ' kW durchlassen. <span class="fn-strong">' + fmt(abregelung,1) + ' kW werden abgeregelt</span> – diese Energie geht verloren.' : ' Der Wechselrichter (' + fmt(wrMax,1) + ' kW) reicht aus – alles kommt durch.')});
+  } else {
+    steps.push({cls:'fn-pv', text:'<span class="fn-strong">☀️ Die PV-Anlage erzeugt gerade nichts</span> (z.B. nachts oder Regen). Das Haus muss aus Speicher oder Netz versorgt werden.'});
+  }
+
+  // Schritt 2: Hausversorgung
+  if (haus > 0) {
+    if (zuHaus >= haus - 0.01) {
+      steps.push({cls:'fn-haus', text:'<span class="fn-strong">🏠 Das Haus braucht ' + fmt(haus,1) + ' kW</span> und bekommt alles direkt von der PV-Anlage.' + (ausSpeicher > 0 ? ' Plus ' + fmt(ausSpeicher,1) + ' kW vom Speicher.' : '')});
+    } else if (zuHaus > 0.01) {
+      var gesamt = zuHaus + ausSpeicher;
+      var txt = '<span class="fn-strong">🏠 Das Haus braucht ' + fmt(haus,1) + ' kW.</span> ' + fmt(zuHaus,1) + ' kW kommen von der PV.';
+      if (ausSpeicher > 0) txt += ' ' + fmt(ausSpeicher,1) + ' kW kommen aus dem Speicher.';
+      if (ausNetz > 0) txt += ' <span class="fn-strong">' + fmt(ausNetz,1) + ' kW müssen aus dem Netz zugekauft werden.</span>';
+      steps.push({cls:'fn-haus', text:txt});
+    } else {
+      var txt2 = '<span class="fn-strong">🏠 Das Haus braucht ' + fmt(haus,1) + ' kW.</span> Keine PV verfügbar.';
+      if (ausSpeicher > 0) txt2 += ' ' + fmt(ausSpeicher,1) + ' kW kommen aus dem Speicher.';
+      if (ausNetz > 0) txt2 += ' <span class="fn-strong">' + fmt(ausNetz,1) + ' kW kommen aus dem Netz.</span>';
+      steps.push({cls:'fn-haus', text:txt2});
+    }
+  } else {
+    steps.push({cls:'fn-haus', text:'🏠 Das Haus verbraucht gerade keinen Strom.'});
+  }
+
+  // Schritt 3: Speicher
+  if (spKap > 0) {
+    if (zuSpeicher > 0) {
+      var limitiert = zuSpeicher >= maxSpLeistung - 0.01 && pvRest > zuSpeicher + 0.01;
+      var spTxt = '<span class="fn-strong">🔋 Der Speicher lädt mit ' + fmt(zuSpeicher,1) + ' kW</span> (von ' + fmt(pvRest,1) + ' kW PV-Überschuss).';
+      if (limitiert) {
+        spTxt += ' <em>Die C-Rate begrenzt die Ladeleistung auf ' + fmt(maxSpLeistung,1) + ' kW.</em> ' + fmt(pvRest - zuSpeicher,1) + ' kW Überschuss gehen stattdessen ins Netz.';
+      }
+      if (spSOC >= 95) spTxt += ' Der Speicher ist fast voll (' + Math.round(spSOC) + '%).';
+      steps.push({cls:'fn-sp', text:spTxt});
+    } else if (ausSpeicher > 0) {
+      var spTxt2 = '<span class="fn-strong">🔋 Der Speicher entlädt mit ' + fmt(ausSpeicher,1) + ' kW</span> um das Haus zu unterstützen.';
+      if (ausSpeicher >= maxSpLeistung - 0.01 && hausDefizit > ausSpeicher + 0.01) {
+        spTxt2 += ' <em>Die C-Rate begrenzt die Entladung auf ' + fmt(maxSpLeistung,1) + ' kW</em> – deshalb muss der Rest (' + fmt(ausNetz,1) + ' kW) aus dem Netz kommen.';
+      }
+      spTxt2 += ' Ladestand: ' + Math.round(spSOC) + '%.';
+      steps.push({cls:'fn-sp', text:spTxt2});
+    } else if (spSOC >= 100) {
+      steps.push({cls:'fn-sp', text:'🔋 Speicher ist <span class="fn-strong">voll (100%)</span>. Er kann keine weitere Energie aufnehmen. Überschuss geht ins Netz.'});
+    } else if (spSOC <= 0) {
+      steps.push({cls:'fn-sp', text:'🔋 Speicher ist <span class="fn-strong">leer (0%)</span>. Er kann keine Energie abgeben.'});
+    } else {
+      steps.push({cls:'fn-sp', text:'🔋 Speicher wartet (' + Math.round(spSOC) + '%). Gerade wird weder geladen noch entladen.'});
+    }
+  }
+
+  // Schritt 4: Netz
+  if (insNetz > 0.01) {
+    steps.push({cls:'fn-netz', text:'🔌 <span class="fn-strong">' + fmt(insNetz,1) + ' kW werden ins Netz eingespeist.</span> Dafür gibt es eine (geringe) Einspeisevergütung.'});
+  }
+  if (ausNetz > 0.01) {
+    steps.push({cls:'fn-netz', text:'🔌 <span class="fn-strong">' + fmt(ausNetz,1) + ' kW werden aus dem Netz bezogen</span> – das kostet ca. ' + fmt(ausNetz * 0.30, 2) + ' €/Stunde (bei 0,30 €/kWh).'});
+  }
+
+  // Schritt 5: Bewertung
+  if (eigenPct === 100 && abregelung <= 0.01) {
+    steps.push({cls:'fn-ok', text:'<span class="fn-strong">✅ Optimaler Zustand:</span> Das Haus wird zu 100% aus eigener Erzeugung versorgt, ohne Verluste.'});
+  } else if (eigenPct === 100) {
+    steps.push({cls:'fn-ok', text:'<span class="fn-strong">✅ Haus voll versorgt.</span> Aber ' + fmt(abregelung,1) + ' kW gehen durch Abregelung verloren – ein größerer Wechselrichter könnte mehr Energie nutzbar machen.'});
+  } else if (eigenPct >= 70) {
+    steps.push({cls:'fn-ok', text:'<span class="fn-strong">👍 ' + eigenPct + '% Eigenversorgung</span> – guter Wert. ' + netzPct + '% kommen noch aus dem Netz.'});
+  } else if (haus > 0 && eigenPct < 70) {
+    steps.push({cls:'fn-warn', text:'<span class="fn-strong">⚠️ Nur ' + eigenPct + '% Eigenversorgung.</span> ' + netzPct + '% kommen aus dem Netz. Mögliche Ursachen: zu wenig PV, Speicher zu klein, C-Rate zu niedrig oder Wechselrichter zu klein.'});
+  }
+
+  // Render
+  var html = '';
+  steps.forEach(function(s) { html += '<div class="fn-step ' + s.cls + '">' + s.text + '</div>'; });
+  $('flowSteps').innerHTML = html;
+  $('c5_msgs').innerHTML = '';
+}
+
+function setFlow(pv, haus, wr, kap, soc, cr) {
+  $('c5_pv').value = pv;
+  $('c5_haus').value = haus;
+  $('c5_wr').value = wr;
+  $('c5_sp_kap').value = kap;
+  $('c5_sp_soc').value = soc;
+  // C-Rate setzen
+  var sel = $('c5_crate');
+  for (var i = 0; i < sel.options.length; i++) {
+    if (parseFloat(sel.options[i].value) === cr) {
+      sel.selectedIndex = i;
+      break;
+    }
+  }
+  calcFlow();
+}
+
+// Event Listener für alle Energiefluss-Inputs
+['c5_pv','c5_haus','c5_wr','c5_sp_kap','c5_sp_soc'].forEach(function(id) {
+  $(id).addEventListener('input', calcFlow);
+});
+$('c5_crate').addEventListener('change', calcFlow);
+
+// ─── QUIZ: 50 Fragen, simpel → komplex ──────────────
+// diff: 0=leicht, 1=mittel, 2=schwer, 3=experte
+var quizData = [
+  // ═══ LEICHT (1–15): Grundbegriffe ═══
+  {q:'Was beschreibt kW?',opts:['Energiemenge','Aktuelle Leistung in diesem Moment','Maximale PV-Leistung','Speicherkapazität'],correct:1,diff:0},
+  {q:'Was beschreibt kWh?',opts:['Momentane Leistung','Energie über einen Zeitraum','Wechselrichterleistung','Modulanzahl'],correct:1,diff:0},
+  {q:'kW ist wie … und kWh ist wie …?',opts:['Geschwindigkeit / Strecke','Größe / Gewicht','Temperatur / Druck','Farbe / Helligkeit'],correct:0,diff:0},
+  {q:'Ein Föhn mit 2 kW läuft 15 Minuten. Verbrauch?',opts:['2 kWh','0,25 kWh','0,5 kWh','1 kWh'],correct:2,diff:0},
+  {q:'Ein Wasserkocher mit 2 kW läuft 30 Minuten. Verbrauch?',opts:['2 kWh','0,5 kWh','1 kWh','4 kWh'],correct:2,diff:0},
+  {q:'Ein Backofen mit 3 kW läuft 2 Stunden. Verbrauch?',opts:['3 kWh','5 kWh','6 kWh','9 kWh'],correct:2,diff:0},
+  {q:'Wofür steht das „p" in kWp?',opts:['Power','Peak','Plus','Photovoltaik'],correct:1,diff:0},
+  {q:'Was bedeutet kWp?',opts:['Aktuelle Leistung','Leistung unter Standard-Testbedingungen (STC)','Durchschnittliche Tagesleistung','Leistung bei Regen'],correct:1,diff:0},
+  {q:'Was macht ein Wechselrichter?',opts:['Er speichert Strom','Er wandelt Gleichstrom in Wechselstrom um','Er erzeugt Solarstrom','Er misst den Verbrauch'],correct:1,diff:0},
+  {q:'Was ist ein Speicher in kWh?',opts:['Die Lade-/Entladeleistung','Die gespeicherte Energiemenge','Die Modulleistung','Die Wechselrichterkapazität'],correct:1,diff:0},
+  {q:'Was bedeutet „Laden" bei einem Speicher?',opts:['Strom fließt aus dem Speicher heraus','Strom fließt in den Speicher hinein','Der Speicher wird an die Steckdose angeschlossen','Der Speicher wird getestet'],correct:1,diff:0},
+  {q:'Was ist ein Ladezyklus?',opts:['1 Stunde laden','Einmal komplett voll laden und komplett entladen','Speicher an Netz anschließen','PV-Anlage einschalten'],correct:1,diff:0},
+  {q:'Was ist die C-Rate?',opts:['Die Speicherkapazität','Die Lade-/Entladegeschwindigkeit des Speichers','Die Modulanzahl','Die Dachneigung'],correct:1,diff:0},
+  {q:'Was ist das „Netz" im PV-Kontext?',opts:['Das Internet','Das öffentliche Stromnetz vom Energieversorger','Das Solarkabel','Die Hauselektrik'],correct:1,diff:0},
+  {q:'Was bedeutet „Einspeisung"?',opts:['Strom aus dem Netz kaufen','Überschüssigen Solarstrom ins Netz abgeben','Den Speicher laden','Den Wechselrichter starten'],correct:1,diff:0},
+
+  // ═══ MITTEL (16–30): Zusammenhänge ═══
+  {q:'Eine LED-Lampe mit 10 W läuft 10 Stunden. Verbrauch?',opts:['10 kWh','1 kWh','0,1 kWh (= 100 Wh)','0,01 kWh'],correct:2,diff:1},
+  {q:'Ein E-Auto hat 60 kWh Akku, verbraucht 20 kWh/100 km. Reichweite?',opts:['120 km','200 km','300 km','600 km'],correct:2,diff:1},
+  {q:'Eine 10 kWp Anlage bei bewölktem Himmel liefert ca.?',opts:['Immer genau 10 kW','Ca. 2–4 kW','0 kW','Mehr als 10 kW'],correct:1,diff:1},
+  {q:'Eine 10 kWp Anlage abends um 21 Uhr liefert?',opts:['10 kW','5 kW','Ca. 0 kW','Hängt vom Speicher ab'],correct:2,diff:1},
+  {q:'Wofür stehen die STC-Bedingungen bei kWp?',opts:['Sonne, Temperatur, Cloud','1.000 W/m² Einstrahlung, 25°C Zelltemperatur, Spektrum AM 1.5','Süd, Temperatur, Celsius','Standard Technik Conditions'],correct:1,diff:1},
+  {q:'Warum liefert eine PV-Anlage im Hochsommer oft weniger als kWp?',opts:['Weil die Sonne zu hell ist','Weil die Module auf dem Dach viel heißer als 25°C werden','Weil der Wechselrichter überlastet ist','Weil die Module im Sommer kleiner werden'],correct:1,diff:1},
+  {q:'PV: 15 kWp, Wechselrichter: 10 kW. Bei 13 kW Erzeugung?',opts:['Alle 13 kW genutzt','10 kW durchgelassen, 3 kW abgeregelt','Wechselrichter schaltet ab','13 kW gehen in den Speicher'],correct:1,diff:1},
+  {q:'Ein 10 kWh Speicher mit C-Rate 0,5 – maximale Leistung?',opts:['10 kW','5 kW','2,5 kW','20 kW'],correct:1,diff:1},
+  {q:'Ein 10 kWh Speicher mit C-Rate 1,0 – wie lange bis voll?',opts:['30 Minuten','1 Stunde','2 Stunden','10 Stunden'],correct:1,diff:1},
+  {q:'Ein 5 kWh Speicher mit C-Rate 0,5 – maximale Leistung?',opts:['5 kW','2,5 kW','10 kW','0,5 kW'],correct:1,diff:1},
+  {q:'Warum ist ein großer Speicher langlebiger?',opts:['Besseres Material','Weniger Ladezyklen pro Jahr bei gleichem Verbrauch','Weniger Sonneneinstrahlung nötig','Größerer Wechselrichter inklusive'],correct:1,diff:1},
+  {q:'Was begrenzt, wie viel Strom gleichzeitig ins Haus fließt?',opts:['Nur die PV-Module','Nur der Speicher','Der Wechselrichter','Das Stromnetz'],correct:2,diff:1},
+  {q:'10 kWp Süd vs. 10 kWp Ost-West – was stimmt?',opts:['Beide liefern identisch','Süd hat höheren Mittagspeak, Ost-West breitere Verteilung','Ost-West liefert immer mehr','Süd liefert immer weniger'],correct:1,diff:1},
+  {q:'Was ist Abregelung?',opts:['Wenn der Speicher voll ist','Wenn der Wechselrichter PV-Überschuss nicht durchlassen kann','Wenn das Netz abgeschaltet wird','Wenn Module abmontiert werden'],correct:1,diff:1},
+  {q:'Haus braucht 3 kW, PV liefert 3 kW. Was passiert?',opts:['3 kW gehen ins Netz','3 kW direkt ins Haus, 0 ins Netz','3 kW in den Speicher','Der Wechselrichter pausiert'],correct:1,diff:1},
+
+  // ═══ SCHWER (31–42): Systemdenken ═══
+  {q:'PV: 9 kW, Haus: 3 kW, Speicher kann 2,5 kW laden. Was geht ins Netz?',opts:['0 kW','6 kW','3,5 kW','2,5 kW'],correct:2,diff:2},
+  {q:'PV: 0 kW, Haus: 4 kW, Speicher (10 kWh, 80%) kann 3 kW entladen. Netzbezug?',opts:['0 kW','1 kW','4 kW','3 kW'],correct:1,diff:2},
+  {q:'Haus: 11 kW, Speicher voll, WR: 10 kW. Was kommt aus dem Netz?',opts:['0 kW','1 kW','11 kW','Hängt nur vom Speicher ab'],correct:1,diff:2},
+  {q:'Speicher: 5 kWh, C-Rate 0,5, PV-Überschuss: 7 kW. Was geht in den Speicher?',opts:['7 kW','5 kW','2,5 kW','0 kW'],correct:2,diff:2},
+  {q:'PV: 12 kW, WR: 8 kW, Haus: 2 kW. Was passiert?',opts:['8 kW zum WR (4 kW abgeregelt), 2 kW ins Haus, 6 kW Überschuss','Alle 12 kW ins Haus','12 kW in den Speicher','WR schaltet ab'],correct:0,diff:2},
+  {q:'Warum schützt ein voller Speicher nicht automatisch vor Netzbezug?',opts:['Speicher funktionieren nachts nicht','Wechselrichter und C-Rate begrenzen die Abgabeleistung','Speicher speichern nur PV-Strom','Netzbezug ist billiger'],correct:1,diff:2},
+  {q:'Speicher: 20 kWh, C-Rate 0,5. Maximale Entladeleistung?',opts:['20 kW','10 kW','5 kW','40 kW'],correct:1,diff:2},
+  {q:'5 kWh Speicher, C-Rate 0,5: Täglicher Verbrauch abends 8 kWh. Zyklen/Tag?',opts:['0,8','1,6','2,5','8'],correct:1,diff:2},
+  {q:'10 kWh Speicher, gleicher Verbrauch 8 kWh/Abend. Zyklen/Tag?',opts:['0,8','1,0','1,6','10'],correct:0,diff:2},
+  {q:'Welcher Speicher hält länger: 5 kWh oder 10 kWh bei gleichem Verbrauch?',opts:['5 kWh','10 kWh (weniger Zyklen/Jahr)','Beide gleich','Hängt nur vom Hersteller ab'],correct:1,diff:2},
+  {q:'PV: 10 kW, Haus: 1 kW, Speicher 10 kWh bei 95% voll, C-Rate 0,5. Was geht ins Netz?',opts:['0 kW','Ca. 8,5 kW','4 kW','9 kW'],correct:1,diff:2},
+  {q:'Ost-West-Anlage 15 kWp, WR 10 kW. Warum ist das oft unkritisch?',opts:['Ost und West haben selten gleichzeitig den Peak','Der WR kann 15 kW','Ost-West erzeugt weniger als kWp','Die Module sind kleiner'],correct:0,diff:2},
+
+  // ═══ EXPERTE (43–50): Vertriebssituationen & Systemoptimierung ═══
+  {q:'Kunde will Wallbox (11 kW) + Wärmepumpe (3 kW) + Haushalt (2 kW). WR: 10 kW, Speicher voll. Netzbezug?',opts:['0 kW','6 kW (16 kW Bedarf minus 10 kW WR)','16 kW','Kommt auf den Speicher an'],correct:1,diff:3},
+  {q:'Kunde: „Ich will mit 10 kWp autark sein." Was antwortest du?',opts:['Ja, mit genug Speicher geht das immer','10 kWp beschreibt die Normleistung, nicht die ständige Leistung – 100% Autarkie ist unrealistisch','10 kWp reichen für jedes Haus','Autarkie hängt nur vom Speicher ab'],correct:1,diff:3},
+  {q:'20 kWh Speicher, C-Rate 0,25 vs. 10 kWh Speicher, C-Rate 1,0. Wer liefert mehr kW gleichzeitig?',opts:['20 kWh (mehr Kapazität = mehr Leistung)','Beide gleich: 5 kW vs. 10 kW → der 10 kWh Speicher','Der 20 kWh liefert 5 kW, der 10 kWh liefert 10 kW – der kleinere ist leistungsstärker','Unmöglich zu sagen'],correct:2,diff:3},
+  {q:'Kunde hat 15 kWp, 10 kW WR, 10 kWh Speicher (C-Rate 0,5). Mittags: PV 14 kW, Haus 2 kW. Wie verteilt sich die Energie?',opts:['2 kW Haus, 5 kW Speicher, 3 kW Netz, 4 kW abgeregelt','14 kW alle ins Haus','10 kW Haus, 4 kW Speicher','2 kW Haus, 8 kW Speicher, 4 kW abgeregelt'],correct:0,diff:3},
+  {q:'Warum kann ein einzelnes 5 kWh Speichermodul im Vertrieb schwach wirken?',opts:['Weil 5 kWh zu wenig Kapazität sind','Weil bei niedriger C-Rate die Lade-/Entladeleistung gering ist und der Speicher Spitzenlasten nicht abfangen kann','Weil es nicht mit Wallboxen kompatibel ist','Weil es keinen Wechselrichter hat'],correct:1,diff:3},
+  {q:'Kunde: „Mein Nachbar hat 20 kWp und ist total zufrieden. Ich will das auch." Was ist die richtige Berater-Reaktion?',opts:['Super, verkaufe 20 kWp','Frag zuerst nach Verbrauch, Dachausrichtung, gewünschtem Speicher und WR – Anlagengröße allein sagt wenig','Empfehle lieber 25 kWp','Sage, dass 20 kWp zu viel sind'],correct:1,diff:3},
+  {q:'PV: 8 kW, Haus: 6 kW, WR: 10 kW, Speicher 10 kWh (C-Rate 0,5) bei 0%. Wie viel geht in den Speicher?',opts:['5 kW','2 kW','4 kW (Rest nach Haus, begrenzt durch WR)','0 kW'],correct:1,diff:3},
+  {q:'Was ist die wichtigste Erkenntnis für den PV-Vertrieb?',opts:['Immer die größte Anlage verkaufen','Nur auf kWp achten','PV, Wechselrichter und Speicher als Gesamtsystem betrachten und auf den Kunden abstimmen','C-Rate ignorieren, nur Speichergröße zählt'],correct:2,diff:3}
+];
+
+var quizAnswered = 0;
+var quizCorrect = 0;
+var diffLabels = ['Leicht','Mittel','Schwer','Experte'];
+var diffClasses = ['diff-leicht','diff-mittel','diff-schwer','diff-experte'];
+
+function updateQuizProgress() {
+  var pct = quizData.length > 0 ? Math.round(quizAnswered / quizData.length * 100) : 0;
+  $('qpText').innerHTML = 'Frage ' + quizAnswered + ' / ' + quizData.length + ' · <strong>' + quizCorrect + ' richtig</strong>';
+  $('qpFill').style.width = pct + '%';
+}
+
+function buildQuiz() {
+  var container = $('quizContainer');
+  container.innerHTML = '';
+  quizAnswered = 0;
+  quizCorrect = 0;
+  $('quizScore').style.display = 'none';
+  updateQuizProgress();
+
+  quizData.forEach(function(q, qi) {
+    var div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.id = 'qq_' + qi;
+
+    var qText = document.createElement('div');
+    qText.className = 'quiz-q';
+    qText.innerHTML = 'Frage ' + (qi + 1) + ': ' + q.q + ' <span class="quiz-diff ' + diffClasses[q.diff] + '">' + diffLabels[q.diff] + '</span>';
+    div.appendChild(qText);
+
+    var optsDiv = document.createElement('div');
+    optsDiv.className = 'quiz-options';
+
+    q.opts.forEach(function(opt, oi) {
+      var optDiv = document.createElement('div');
+      optDiv.className = 'quiz-opt';
+      optDiv.textContent = opt;
+      optDiv.setAttribute('data-q', qi);
+      optDiv.setAttribute('data-o', oi);
+      optDiv.onclick = function() { answerQuiz(qi, oi, this); };
+      optsDiv.appendChild(optDiv);
+    });
+
+    div.appendChild(optsDiv);
+
+    var feedback = document.createElement('div');
+    feedback.className = 'quiz-feedback';
+    feedback.id = 'qf_' + qi;
+    div.appendChild(feedback);
+
+    container.appendChild(div);
+  });
+}
+
+function answerQuiz(qi, oi) {
+  var question = $('qq_' + qi);
+  if (question.classList.contains('correct') || question.classList.contains('wrong')) return;
+
+  var opts = question.querySelectorAll('.quiz-opt');
+  var correct = quizData[qi].correct;
+
+  opts.forEach(function(o, idx) {
+    if (idx === correct) o.classList.add('is-correct');
+    if (idx === oi && oi !== correct) o.classList.add('is-wrong');
+    o.style.pointerEvents = 'none';
+  });
+
+  var feedback = $('qf_' + qi);
+  if (oi === correct) {
+    question.classList.add('correct');
+    feedback.style.display = 'block';
+    feedback.style.background = '#dcfce7';
+    feedback.style.color = '#166534';
+    feedback.textContent = '✅ Richtig!';
+    quizCorrect++;
+  } else {
+    question.classList.add('wrong');
+    feedback.style.display = 'block';
+    feedback.style.background = '#fee2e2';
+    feedback.style.color = '#991b1b';
+    feedback.textContent = '❌ Falsch. Richtige Antwort: ' + quizData[qi].opts[correct];
+  }
+
+  quizAnswered++;
+  updateQuizProgress();
+  if (quizAnswered === quizData.length) {
+    showQuizScore();
+  }
+}
+
+function showQuizScore() {
+  var pct = Math.round(quizCorrect / quizData.length * 100);
+  $('quizScore').style.display = '';
+  $('quizScoreNum').textContent = quizCorrect + ' / ' + quizData.length;
+
+  var text = pct + ' % richtig – ';
+  if (pct >= 90) text += 'Hervorragend! Du bist fit für den Vertrieb.';
+  else if (pct >= 75) text += 'Gut! Schau dir die falschen Antworten nochmal an.';
+  else if (pct >= 50) text += 'Solide Basis, aber lies die schwierigen Kapitel nochmal.';
+  else text += 'Bitte arbeite die Schulung nochmal komplett durch.';
+
+  $('quizScoreText').textContent = text;
+  $('quizScore').scrollIntoView({behavior:'smooth'});
+}
+
+function resetQuiz() {
+  buildQuiz();
+  $('quizContainer').scrollIntoView({behavior: 'smooth'});
+}
+
+// ─── NAVIGATION: Active State ──────────────────────
+function updateNav() {
+  var sections = document.querySelectorAll('section[id]');
+  var navLinks = document.querySelectorAll('.nav a');
+  var scrollPos = window.scrollY + 80;
+
+  sections.forEach(function(sec) {
+    var top = sec.offsetTop;
+    var bottom = top + sec.offsetHeight;
+    var id = sec.getAttribute('id');
+    var link = document.querySelector('.nav a[href="#' + id + '"]');
+    if (link) {
+      if (scrollPos >= top && scrollPos < bottom) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    }
+  });
+
+  // Progress Bar
+  var scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
+  var progress = scrollTotal > 0 ? (window.scrollY / scrollTotal * 100) : 0;
+  $('progressBar').style.width = progress + '%';
+}
+
+window.addEventListener('scroll', updateNav);
+
+// ─── INIT ──────────────────────────────────────────
+calcKwh();
+calcKwp();
+calcWR();
+calcCRate();
+calcFlow();
+buildQuiz();
+updateNav();
+</script>
+</body>
+</html>
